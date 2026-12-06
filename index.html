@@ -28,9 +28,15 @@
         <input type="text" id="searchInput" placeholder="Pesquisar momentos fofos..." />
       </div>
 
-      <button class="apk-download-btn" id="openApkModal">
-        <i class="fa-solid fa-heart"></i> MAI VIP
-      </button>
+      <div class="nav-actions">
+        <a href="https://Felipekoch24.github.io/MAI_SCLASS/" target="_blank" rel="noopener noreferrer" class="site-link-btn" id="siteDelaLink">
+          <i class="fa-solid fa-globe"></i> Site da Mai
+        </a>
+
+        <button class="apk-download-btn" id="openApkModal">
+          <i class="fa-solid fa-heart"></i> MAI VIP
+        </button>
+      </div>
     </div>
   </header>
 
@@ -42,6 +48,9 @@
       </button>
       <button class="tab-btn" data-tab="lancamentos">
         <i class="fa-solid fa-sparkles"></i> Últimos Lançados
+      </button>
+      <button class="tab-btn" data-tab="atualizacoes">
+        <i class="fa-solid fa-clock-rotate-left"></i> Atualizações
       </button>
       <button class="tab-btn" data-tab="favoritos">
         <i class="fa-solid fa-star"></i> Favoritos <span id="favCountBadge" class="badge">0</span>
@@ -83,6 +92,11 @@
 
     <!-- Grade de Vídeos -->
     <div class="video-grid" id="videoGrid"></div>
+
+    <!-- Seção de Histórico de Atualizações -->
+    <section class="atualizacoes-section hidden" id="atualizacoesSection">
+      <div class="atualizacoes-list" id="atualizacoesList"></div>
+    </section>
 
     <!-- Seção de Contato Direto -->
     <section class="suporte-section hidden" id="suporteSection">
@@ -130,6 +144,16 @@
     </section>
 
   </main>
+
+  <!-- Setas de Rolagem Rápida (Subir / Descer) -->
+  <div class="scroll-nav-btns" aria-label="Navegação rápida pela página">
+    <button type="button" class="scroll-btn" id="scrollTopBtn" title="Subir para o topo">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+    <button type="button" class="scroll-btn" id="scrollBottomBtn" title="Descer para o fim">
+      <i class="fa-solid fa-arrow-down"></i>
+    </button>
+  </div>
 
   <!-- Modal / Player Pop-up de Vídeo (Otimizado: sem som automático e sem carregar pesado) -->
   <div class="modal-overlay hidden" id="videoModal">
