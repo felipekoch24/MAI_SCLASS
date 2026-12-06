@@ -94,29 +94,8 @@
     "category": "Especiais",
     "quality": "4K S-CLASS",
     "year": "2026"
-  },
-  {
-    "id": 8,
-    "title": "O Trio Core Mais Caótico SpongeBob 🧽⭐🐙",
-    "description": "As cenas perfeitas do trio core que combinam com o nosso caos diário! 😂",
-    "thumbnail": "08.png",
-    "videoUrl": "08.mp4",
-    "category": "Engraçados",
-    "quality": "4K S-CLASS",
-    "year": "2026",
-    "addedAt": "2026-12-06T01:28:00-03:00"
-  },
-  {
-    "id": 9,
-    "title": "O Tempo Voando... Do Bebê ao SKZ 💖✨",
-    "description": "Como o tempo passa rápido! De pequenininha até os momentos com Stitch e Stray Kids. 🥺🫶",
-    "thumbnail": "09.png",
-    "videoUrl": "09.mp4",
-    "category": "Especiais",
-    "quality": "4K S-CLASS",
-    "year": "2026",
-    "addedAt": "2026-12-06T01:29:00-03:00"
-  },
+   11,
+ },  
   {
     "id": 10,
     "title": "Irmãos Mais Novos Salvam Sem Perceber 🤍🌟",
@@ -124,6 +103,28 @@
     "thumbnail": "10.png",
     "videoUrl": "10.mp4",
     "category": "Família",
+    "quality": "4K S-CLASS",
+    "year": "2026",
+    "addedAt": "2026-12-06T01:28:00-03:00"
+  },
+  {
+    "id": 11,
+    "title": "O Trio Core Mais Caótico SpongeBob 🧽⭐🐙",
+    "description": "As cenas perfeitas do trio core que combinam com o nosso caos diário! 😂",
+    "thumbnail": "11.png",
+    "videoUrl": "11.mp4",
+    "category": "Engraçados",
+    "quality": "4K S-CLASS",
+    "year": "2026",
+    "addedAt": "2026-12-06T01:29:00-03:00"
+  },
+  {
+    "id": 12,
+    "title": "O Tempo Voando... Do Bebê ao SKZ 💖✨",
+    "description": "Como o tempo passa rápido! De pequenininha até os momentos com Stitch e Stray Kids. 🥺🫶",
+    "thumbnail": "12.png",
+    "videoUrl": "12.mp4",
+    "category": "Especiais",
     "quality": "4K S-CLASS",
     "year": "2026",
     "addedAt": "2026-12-06T01:30:00-03:00"
