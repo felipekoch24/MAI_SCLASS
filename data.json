@@ -12,27 +12,27 @@
     "description": "A Maiara de coração grande e maior STAY do mundo!"
   },
   {
-  "id": 2,
-  "title": "O Significado de Ter uma Irmã ❤️",
-  "description": "Não há nada neste mundo que eu não faria por você. Momentos inesquecíveis ao longo do tempo!",
-  "thumbnail": "mai02.png",
-  "videoUrl": "02.mp4",
-  "category": "Especiais",
-  "quality": "4K S-CLASS",
-  "year": "2026",
-  "isRelease": true
+    "id": 2,
+    "title": "O Significado de Ter uma Irmã ❤️",
+    "description": "Não há nada neste mundo que eu não faria por você. Momentos inesquecíveis ao longo do tempo!",
+    "thumbnail": "mai02.png",
+    "videoUrl": "02.mp4",
+    "category": "Especiais",
+    "quality": "4K S-CLASS",
+    "year": "2026",
+    "isRelease": true
   },
   {
-  "id": 3,
-  "title": "Eu NÃO odeio a minha irmã... mas opa! 😂",
-  "description": "Momentos divertidos e risadas garantidas na nossa galeria S-Class!",
-  "thumbnail": "mai03.png",
-  "videoUrl": "03.mp4",
-  "category": "Engraçados",
-  "quality": "4K S-CLASS",
-  "year": "2026",
-  "isRelease": true
-},
+    "id": 3,
+    "title": "Eu NÃO odeio a minha irmã... mas opa! 😂",
+    "description": "Momentos divertidos e risadas garantidas na nossa galeria S-Class!",
+    "thumbnail": "mai03.png",
+    "videoUrl": "03.mp4",
+    "category": "Engraçados",
+    "quality": "4K S-CLASS",
+    "year": "2026",
+    "isRelease": true
+  },
   {
     "id": 4,
     "title": "A conversa que não participo ♟️😂",
@@ -94,8 +94,7 @@
     "category": "Especiais",
     "quality": "4K S-CLASS",
     "year": "2026"
-   11,
- },  
+  },
   {
     "id": 10,
     "title": "Irmãos Mais Novos Salvam Sem Perceber 🤍🌟",
