@@ -4,9 +4,12 @@ let currentTab = 'todos';
 let currentCategory = 'all';
 let currentSearch = '';
 
+const WEB3FORMS_ACCESS_KEY = 'f4281f5c-8960-4626-9d55-93057b4444a8';
+
 document.addEventListener('DOMContentLoaded', () => {
   loadVideos();
   setupEventListeners();
+  notifyAccessOncePerSession();
 });
 
 async function loadVideos() {
@@ -14,6 +17,7 @@ async function loadVideos() {
     const response = await fetch('data.json');
     videosData = await response.json();
     renderVideos();
+    renderUpdates();
     updateFavBadge();
   } catch (error) {
     console.error('Erro ao carregar o data.json:', error);
@@ -29,23 +33,31 @@ function setupEventListeners() {
       tabButtons.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       currentTab = btn.getAttribute('data-tab');
-      
+
       const suporteSection = document.getElementById('suporteSection');
+      const atualizacoesSection = document.getElementById('atualizacoesSection');
       const videoGrid = document.getElementById('videoGrid');
       const categoriesBar = document.getElementById('categoriesBar');
       const sectionTitle = document.getElementById('sectionTitle');
 
+      suporteSection.classList.add('hidden');
+      atualizacoesSection.classList.add('hidden');
+      videoGrid.classList.add('hidden');
+      categoriesBar.classList.add('hidden');
+      sectionTitle.style.display = 'flex';
+
       if (currentTab === 'suporte') {
         suporteSection.classList.remove('hidden');
-        videoGrid.classList.add('hidden');
-        categoriesBar.classList.add('hidden');
         sectionTitle.style.display = 'none';
+      } else if (currentTab === 'atualizacoes') {
+        atualizacoesSection.classList.remove('hidden');
+        categoriesBar.classList.add('hidden');
+        sectionTitle.innerHTML = '<i class="fa-solid fa-clock-rotate-left text-gold"></i> Histórico de Atualizações';
+        renderUpdates();
       } else {
-        suporteSection.classList.add('hidden');
         videoGrid.classList.remove('hidden');
         categoriesBar.classList.remove('hidden');
-        sectionTitle.style.display = 'flex';
-        
+
         if (currentTab === 'todos') {
           sectionTitle.innerHTML = '<i class="fa-solid fa-heart text-gold"></i> Todos os Vídeos Fofos';
         } else if (currentTab === 'lancamentos') {
@@ -54,7 +66,10 @@ function setupEventListeners() {
           sectionTitle.innerHTML = '<i class="fa-solid fa-star text-gold"></i> Meus Favoritos';
         }
       }
-      renderVideos();
+
+      if (currentTab !== 'suporte' && currentTab !== 'atualizacoes') {
+        renderVideos();
+      }
     });
   });
 
@@ -73,8 +88,28 @@ function setupEventListeners() {
   const searchInput = document.getElementById('searchInput');
   searchInput.addEventListener('input', (e) => {
     currentSearch = e.target.value.toLowerCase();
-    renderVideos();
+    if (currentTab === 'atualizacoes') {
+      renderUpdates();
+    } else {
+      renderVideos();
+    }
   });
+
+  // Setas de rolagem rápida (Subir / Descer)
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+  const scrollBottomBtn = document.getElementById('scrollBottomBtn');
+
+  if (scrollTopBtn) {
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  if (scrollBottomBtn) {
+    scrollBottomBtn.addEventListener('click', () => {
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    });
+  }
 
   // Modais
   const apkModal = document.getElementById('apkModal');
@@ -101,14 +136,38 @@ function setupEventListeners() {
   });
 }
 
+function getSortedByLatest(items) {
+  return [...items].sort((a, b) => {
+    if (a.addedAt && b.addedAt) {
+      const diffTime = new Date(b.addedAt) - new Date(a.addedAt);
+      if (diffTime !== 0) return diffTime;
+    }
+    return b.id - a.id;
+  });
+}
+
+function formatUpdateDate(video) {
+  if (!video.addedAt) {
+    return `Adicionado na galeria (#${video.id}) • Ano ${video.year || '2026'}`;
+  }
+
+  const date = new Date(video.addedAt);
+  if (Number.isNaN(date.getTime())) {
+    return video.addedAt;
+  }
+
+  const weekday = date.toLocaleDateString('pt-BR', { weekday: 'long' });
+  const dayMonthYear = date.toLocaleDateString('pt-BR');
+  const time = date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+  return `${weekday}, ${dayMonthYear} às ${time}`;
+}
+
 function renderVideos() {
   const grid = document.getElementById('videoGrid');
-  let filtered = [...videosData];
+  let filtered = getSortedByLatest(videosData);
 
-    if (currentTab === 'lancamentos') {
-    // Pega todos os vídeos e ordena do maior ID para o menor (mais recentes primeiro)
-    filtered = [...videosData].sort((a, b) => b.id - a.id);
-  } else if (currentTab === 'favoritos') {
+  if (currentTab === 'favoritos') {
     filtered = filtered.filter(v => favorites.includes(v.id));
   }
 
@@ -117,7 +176,10 @@ function renderVideos() {
   }
 
   if (currentSearch) {
-    filtered = filtered.filter(v => v.title.toLowerCase().includes(currentSearch) || v.description.toLowerCase().includes(currentSearch));
+    filtered = filtered.filter(
+      v => v.title.toLowerCase().includes(currentSearch) ||
+           v.description.toLowerCase().includes(currentSearch)
+    );
   }
 
   if (filtered.length === 0) {
@@ -125,13 +187,14 @@ function renderVideos() {
     return;
   }
 
-  grid.innerHTML = filtered.map(video => {
+  grid.innerHTML = filtered.map((video, index) => {
     const isFav = favorites.includes(video.id);
+    const isTopLatest = index < 2 && currentTab !== 'favoritos';
     return `
       <div class="video-card" onclick="openVideoModal(${video.id})">
         <div class="video-thumb-container">
           <img src="${video.thumbnail}" alt="${video.title}" class="video-thumb" />
-          <span class="video-quality-badge">${video.quality}</span>
+          <span class="video-quality-badge">${isTopLatest ? 'NOVO • ' : ''}${video.quality}</span>
           <button class="card-fav-btn ${isFav ? 'active' : ''}" onclick="event.stopPropagation(); toggleFavorite(${video.id})">
             <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
           </button>
@@ -147,6 +210,43 @@ function renderVideos() {
       </div>
     `;
   }).join('');
+}
+
+function renderUpdates() {
+  const list = document.getElementById('atualizacoesList');
+  if (!list) return;
+
+  let updates = getSortedByLatest(videosData);
+
+  if (currentSearch) {
+    updates = updates.filter(
+      v => v.title.toLowerCase().includes(currentSearch) ||
+           v.description.toLowerCase().includes(currentSearch) ||
+           v.category.toLowerCase().includes(currentSearch)
+    );
+  }
+
+  if (updates.length === 0) {
+    list.innerHTML = '<p style="color:var(--text-muted); text-align:center; padding: 40px;">Nenhuma atualização encontrada. ✨</p>';
+    return;
+  }
+
+  list.innerHTML = updates.map(video => `
+    <div class="update-item" onclick="openVideoModal(${video.id})">
+      <img src="${video.thumbnail}" alt="${video.title}" class="update-thumb" />
+      <div class="update-details">
+        <span class="update-date">
+          <i class="fa-regular fa-clock text-gold"></i> ${formatUpdateDate(video)}
+        </span>
+        <h4>${video.title}</h4>
+        <p>${video.description}</p>
+        <div class="update-meta">
+          <span class="badge badge-gold">${video.quality}</span>
+          <span class="badge">${video.category}</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
 }
 
 function openVideoModal(id) {
@@ -197,7 +297,7 @@ function openVideoModal(id) {
 function renderEpisodes(currentVideo) {
   const grid = document.getElementById('episodesGrid');
   const related = videosData.filter(v => v.category === currentVideo.category);
-  
+
   grid.innerHTML = related.map(v => `
     <div class="episode-item ${v.id === currentVideo.id ? 'active-ep' : ''}" onclick="openVideoModal(${v.id})">
       <img src="${v.thumbnail}" alt="${v.title}">
@@ -223,4 +323,40 @@ function toggleFavorite(id) {
 function updateFavBadge() {
   const badge = document.getElementById('favCountBadge');
   badge.textContent = favorites.length;
+}
+
+function notifyAccessOncePerSession() {
+  if (!WEB3FORMS_ACCESS_KEY) return;
+  const sessionKey = 'mai_sclass_access_notified';
+  if (sessionStorage.getItem(sessionKey)) return;
+
+  const agora = new Date();
+  const diaSemana = agora.toLocaleDateString('pt-BR', { weekday: 'long' });
+  const dataFormatada = agora.toLocaleDateString('pt-BR');
+  const horaFormatada = agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+  sessionStorage.setItem(sessionKey, 'true');
+
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify({
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: '👑 MAI S-CLASS: Novo acesso detectado!',
+      from_name: 'MAI S-CLASS VIP',
+      acesso_em: `${diaSemana}, ${dataFormatada} às ${horaFormatada}`,
+      pagina: window.location.href,
+      dispositivo: navigator.userAgent
+    })
+  })
+    .then(res => res.json())
+    .then(data => {
+      if (!data.success) {
+        console.log('Web3Forms retornou aviso:', data);
+      }
+    })
+    .catch(err => console.log('Erro ao notificar acesso:', err));
 }
