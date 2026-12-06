@@ -66,6 +66,7 @@ body {
   align-items: center;
   gap: 8px;
   letter-spacing: 1px;
+  flex-shrink: 0;
 }
 
 .brand .s-class {
@@ -105,6 +106,35 @@ body {
   box-shadow: 0 0 10px var(--gold-glow);
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.site-link-btn {
+  background: rgba(245, 197, 24, 0.12);
+  color: var(--gold);
+  border: 1px solid rgba(245, 197, 24, 0.45);
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.site-link-btn:hover {
+  background: var(--gold);
+  color: #000;
+  box-shadow: 0 0 12px var(--gold-glow);
+}
+
 .apk-download-btn {
   background: linear-gradient(135deg, var(--gold), #d4a017);
   color: #000;
@@ -117,6 +147,7 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -389,6 +420,75 @@ body {
   color: var(--text-muted);
 }
 
+/* Aba de Atualizações */
+.atualizacoes-section {
+  margin-top: 10px;
+}
+
+.atualizacoes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.update-item {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.update-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+
+.update-thumb {
+  width: 120px;
+  aspect-ratio: 16/9;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #000;
+}
+
+.update-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.update-date {
+  font-size: 0.75rem;
+  color: var(--gold);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.update-details h4 {
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.update-details p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.update-meta {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
 /* Suporte / Contato */
 .suporte-section {
   margin-top: 10px;
@@ -454,6 +554,40 @@ body {
 .community-box h4 {
   font-size: 0.85rem;
   margin-bottom: 4px;
+}
+
+/* Setas de Rolagem Rápida */
+.scroll-nav-btns {
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scroll-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(19, 19, 28, 0.92);
+  color: var(--gold);
+  border: 1px solid var(--card-border);
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.scroll-btn:hover {
+  background: var(--gold);
+  color: #000;
+  border-color: var(--gold);
+  transform: translateY(-2px);
 }
 
 /* Modal Overlay & Player */
@@ -653,7 +787,31 @@ body {
   .navbar {
     padding: 10px;
   }
+  .brand {
+    font-size: 1rem;
+  }
   .search-box {
-    max-width: 160px;
+    max-width: 120px;
+  }
+  .site-link-btn,
+  .apk-download-btn {
+    padding: 7px 10px;
+    font-size: 0.75rem;
+  }
+  .update-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .update-thumb {
+    width: 100%;
+  }
+  .scroll-nav-btns {
+    right: 12px;
+    bottom: 14px;
+  }
+  .scroll-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 0.85rem;
   }
 }
